@@ -304,6 +304,15 @@ def train():
         with open(FEATURES_FILE, "rb") as f:
             features = pickle.load(f)
         print(f"  Loaded cached features for {len(features)} images.")
+
+        # Auto-recover from stale demo cache by checking overlap with current captions.
+        overlap = sum(1 for img_id in raw if img_id in features)
+        if overlap == 0:
+            print("  [INFO] Cached features do not match current captions. Rebuilding cache...")
+            features = extract_features(IMAGES_DIR)
+            with open(FEATURES_FILE, "wb") as f:
+                pickle.dump(features, f)
+            print(f"  Saved rebuilt features to {FEATURES_FILE}")
     else:
         features = extract_features(IMAGES_DIR)
         with open(FEATURES_FILE, "wb") as f:
