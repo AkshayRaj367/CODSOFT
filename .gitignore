@@ -1,0 +1,28 @@
+# Python virtual environments
+.venv/
+.venv-1/
+.venv-2/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Training artifacts / local data caches
+*.pkl
+*.h5
+*.keras
+*.ckpt
+
+# Common local datasets
+Flickr8k_text/
+Flickr8k_Dataset/
+ml-latest-small/
